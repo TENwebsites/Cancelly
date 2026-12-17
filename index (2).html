@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancelly: never pay for a free trial you forgot to cancel</title>
+<meta name="description" content="Track free trials and subscriptions, see what you spend, and download reminders to your own calendar. Free, no account, no bank connection.">
+<meta property="og:title" content="Cancelly: cancel in time">
+<meta property="og:description" content="Free trial and subscription tracker with calendar reminders. Your list stays in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%234b2fd0'/%3E%3Cpath d='M28 52l16 16 28-34' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f7f4;--surface:#fff;--ink:#14181f;--muted:#5d6676;--vio:#4b2fd0;--line:#dde1e8;--red:#d93a40;--amb:#b97d00;--grn:#13805a;--on:#fff;--soft:#ece9fb}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--surface:#181c26;--ink:#eef0f5;--muted:#a2abbb;--vio:#9a86ff;--line:#2b3140;--red:#ff7a80;--amb:#f0b429;--grn:#43d1a5;--on:#10131a;--soft:#232043}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+a{color:var(--vio)}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:24px;letter-spacing:-.04em;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:50%;background:var(--vio);display:inline-block}
+nav a{margin-left:18px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+button,.btn{font-family:inherit;font-weight:600;font-size:15px;padding:11px 20px;border-radius:10px;border:1.5px solid var(--vio);background:transparent;color:var(--vio);cursor:pointer;text-decoration:none;display:inline-block}
+.p{background:var(--vio);color:var(--on)}
+button.sm{padding:6px 12px;font-size:13px}
+button.dg{border-color:var(--red);color:var(--red)}
+:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:30px 0 60px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--vio);border:1px solid var(--vio);border-radius:99px;padding:2px 12px}
+h1{font-size:clamp(38px,6.2vw,64px);letter-spacing:-.045em;line-height:1;margin:16px 0}
+.lead{color:var(--muted);font-size:19px;max-width:30em;margin:0 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.mock{display:grid;gap:12px}
+.mi{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:14px 16px;box-shadow:0 8px 24px #14181f14}
+.mi b.n{font-size:34px;color:var(--c);min-width:54px;text-align:center;line-height:1}
+.mi small{display:block;color:var(--muted)}
+section.blk{padding:54px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.03em;line-height:1.1;margin:0 0 22px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--vio);color:var(--on);font-weight:700;margin-bottom:10px}
+.steps b{display:block;font-size:19px}.steps span,.feat span{color:var(--muted);font-size:16px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.feat div{border-left:4px solid var(--vio);padding-left:16px}.feat b{display:block;font-size:19px}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.sum div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.sum b{display:block;font-size:24px;letter-spacing:-.02em}.sum span{color:var(--muted);font-size:14px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input[type=text],input[type=email],input[type=date],select,textarea{width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.card{display:grid;grid-template-columns:78px 1fr auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.card .big{text-align:center;color:var(--c);line-height:1}.card .big b{font-size:34px;display:block}.card .big span{font-size:13px;color:var(--muted)}
+.card small{display:block;color:var(--muted);font-size:14px}
+.card .nm{font-weight:700;font-size:18px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.msg{min-height:1.3em;font-weight:600;margin-top:8px;color:var(--red)}
+.note{color:var(--muted);font-size:14px}
+.join{background:var(--vio);color:var(--on);border-radius:20px;padding:38px 26px}
+.join form{max-width:480px;margin-top:12px}.join label{color:var(--on)}
+.join .chk{display:flex;gap:8px;font-weight:400;font-size:14px;align-items:flex-start}.join .chk input{width:auto;margin-top:4px}
+.join button{background:#ffd24d;color:#14181f;border:0;width:100%;margin-top:14px}.join a{color:inherit}
+.hp{position:absolute;left:-9999px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{font-weight:700;cursor:pointer;font-size:18px}details p{color:var(--muted);margin:8px 0 0;max-width:44em}
+.legal p{color:var(--muted);max-width:44em}
+footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:780px){.hero,.steps,.feat,.g2{grid-template-columns:1fr}.sum{grid-template-columns:1fr 1fr}.card{grid-template-columns:60px 1fr}.acts{grid-column:1/-1;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo"><i></i>Cancelly</div>
+<nav><a href="#tracker">Tracker</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a class="btn p" href="#pro" style="color:var(--on)">Pro waiting list</a></nav></header>
+
+<div class="hero">
+<div>
+<span class="tag">Free · Pre-release</span>
+<h1>Never pay for a free trial you forgot to cancel.</h1>
+<p class="lead">Add your free trials and subscriptions, see what you really spend, and download reminders into your own calendar. No account. No bank connection.</p>
+<div class="cta"><a class="btn p" href="#tracker">Open the tracker</a><a class="btn" href="#how">How it works</a></div>
+</div>
+<div class="mock" aria-label="Example list">
+<div class="mi" style="--c:var(--red)"><b class="n">3</b><div><b>Example Streaming</b><small>Trial ends soon · then €12.99 / month</small></div></div>
+<div class="mi" style="--c:var(--amb)"><b class="n">9</b><div><b>Example Cloud</b><small>Renews · €2.99 / month</small></div></div>
+<div class="mi" style="--c:var(--grn)"><b class="n">24</b><div><b>Example Fitness</b><small>Renews · €19.99 / month</small></div></div>
+<small class="note">Example names, dates and amounts.</small>
+</div>
+</div>
+
+<section class="blk" id="how">
+<h2>How it works</h2>
+<ol class="steps">
+<li><b>Add it</b><span>Type the name, the date the trial ends or the next charge, and the price.</span></li>
+<li><b>Get reminders</b><span>Download a calendar file. Your own calendar app reminds you three days before and one day before.</span></li>
+<li><b>Cancel in time</b><span>Open your cancel page, cancel on the service’s own site, then tick it off in Cancelly.</span></li>
+</ol>
+</section>
+
+<section class="blk">
+<h2>What Cancelly does, and doesn’t do</h2>
+<div class="feat">
+<div><b>Private by design</b><span>Your list is saved only in this browser. We never receive it.</span></div>
+<div><b>Works with your calendar</b><span>Google Calendar, Apple Calendar, Outlook and others can import the reminder file.</span></div>
+<div><b>You stay in control</b><span>Cancelly doesn’t cancel anything for you and never touches your bank. You cancel on each service’s own website.</span></div>
+</div>
+</section>
+
+<section class="blk" id="tracker">
+<h2>Your tracker</h2>
+<div class="sum" aria-live="polite">
+<div><b id="s1">€0.00</b><span>per month (paid)</span></div>
+<div><b id="s2">€0.00</b><span>per year (paid)</span></div>
+<div><b id="s3">0</b><span>trials ending in 7 days</span></div>
+<div><b id="s4">€0.00</b><span>charging in 30 days</span></div>
+</div>
+<div class="box">
+<h3 id="ft" style="margin:0">Add a trial or subscription</h3>
+<form id="f">
+<div class="g2">
+<div><label for="nm">Name</label><input type="text" id="nm" maxlength="60" required placeholder="Example Streaming"></div>
+<div><label for="ty">Type</label><select id="ty"><option value="trial">Free trial (date it ends)</option><option value="paid">Paid subscription (next charge)</option></select></div>
+<div><label for="dt" id="dl">Trial ends on</label><input type="date" id="dt" required></div>
+<div><label for="pr" id="pl">Price after the trial</label><input type="text" id="pr" inputmode="decimal" required placeholder="12.99"></div>
+<div><label for="cy">Charged every</label><select id="cy"><option value="week">Week</option><option value="month" selected>Month</option><option value="quarter">3 months</option><option value="year">Year</option></select></div>
+<div><label for="cu">Currency</label><select id="cu"><option>€</option><option>$</option><option>£</option></select></div>
+</div>
+<label for="lk">Cancel page link (optional, must start with https://)</label><input type="text" id="lk" maxlength="300" placeholder="https://">
+<label for="no">Note (optional)</label><input type="text" id="no" maxlength="140" placeholder="Cancel under Account, then Membership">
+<div class="row"><button class="p" type="submit" id="sb">Add to my list</button><button type="button" id="ce" hidden>Stop editing</button></div>
+<div class="msg" id="fm" role="status"></div>
+</form>
+</div>
+<div id="list"></div>
+<div id="empty" class="note">Nothing here yet. Add your first trial above.</div>
+<div class="row">
+<button id="all" class="p">Calendar reminders for everything (.ics)</button>
+<button id="ex">Back up my list</button>
+<button id="im">Restore a backup</button>
+<input type="file" id="file" accept=".json,application/json" hidden>
+</div>
+<div class="msg" id="tm" role="status" style="color:var(--muted)"></div>
+<details id="fb" hidden><summary>Download didn’t start? Copy this instead</summary><p>Copy the text below into a new file named <b id="fbn"></b>, then open that file.</p><textarea id="fbt" rows="6" readonly></textarea></details>
+<div id="donewrap" hidden><h3>Cancelled in time</h3><p class="note" id="saved"></p><div id="done"></div></div>
+<p class="note">Your list is saved in this browser only. Clearing your browser data erases it, so use “Back up my list” now and then. Always check the cancellation terms on the service’s own site.</p>
+</section>
+
+<section class="blk" id="pro">
+<div class="join">
+<h2>Join the Pro waiting list.</h2>
+<p>Pro is an idea, not a product yet: syncing across devices, email reminders and a shared family list. Tell us you’re interested and we’ll email you if it happens. The free tracker stays free.</p>
+<form id="wf" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+<input type="hidden" name="subject" value="New Cancelly Pro waiting list signup">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+<label for="wn">Your name</label><input type="text" id="wn" name="name" autocomplete="given-name" maxlength="60">
+<label for="we">Email</label><input type="email" id="we" name="email" required autocomplete="email">
+<label for="wu">Which Pro feature would you want most?</label>
+<select id="wu" name="feature"><option>Sync across my devices</option><option>Email reminders</option><option>Shared family list</option><option>Something else</option></select>
+<label class="chk"><input type="checkbox" name="consent" value="yes" required> I agree to be emailed about Cancelly, as described in the <a href="#privacy">privacy notice</a>.</label>
+<button type="submit">Join the list</button>
+<div class="msg" id="wm" role="status" style="color:#fff"></div>
+</form>
+</div>
+</section>
+
+<section class="blk" id="faq">
+<h2>Questions</h2>
+<details><summary>Is Cancelly free?</summary><p>Yes, the tracker is free to use. Pro features aren’t built, and nothing is sold on this site.</p></details>
+<details><summary>How do the reminders work?</summary><p>Cancelly makes a standard calendar file (.ics). When you open it, your calendar adds the event with alerts three days and one day before. Alerts are then sent by your own calendar app, not by us.</p></details>
+<details><summary>Does Cancelly cancel subscriptions for me?</summary><p>No. You cancel on each service’s own website or app. Cancelly only helps you remember in time.</p></details>
+<details><summary>Where is my data stored?</summary><p>In your own browser (local storage). It is never sent to us. If you clear your browser data or switch device, your list won’t follow you, so use the backup button.</p></details>
+<details><summary>Is the price shown exactly what I’ll be charged?</summary><p>It’s what you typed in. Taxes, discounts and price changes are up to each service. Always check the service’s own terms.</p></details>
+<details><summary>Is Cancelly connected to any service shown in the examples?</summary><p>No. Names like “Example Streaming” are made up.</p></details>
+</section>
+
+<section class="blk legal" id="privacy">
+<h2>Privacy notice</h2>
+<p><b>Who we are:</b> Cancelly, run by [YOUR FULL NAME OR COMPANY], [YOUR COUNTRY]. Contact: [YOUR EMAIL].</p>
+<p><b>The tracker:</b> what you enter (names, dates, prices, links, notes) is stored only in your browser. We don’t receive it. This site uses no advertising cookies or analytics.</p>
+<p><b>The waiting list:</b> if you sign up, we collect your name, email address and the feature you chose. We use them only to email you about Cancelly, based on your consent, which you can withdraw at any time.</p>
+<p><b>Who handles it:</b> form submissions are delivered to us by Web3Forms. We don’t sell or share your details.</p>
+<p><b>How long we keep it:</b> until you ask us to delete it, or 24 months after you sign up if Pro hasn’t launched by then.</p>
+<p><b>Your rights:</b> email [YOUR EMAIL] to see, correct or delete your details.</p>
+<p><b>Not advice:</b> Cancelly is a reminder tool. It is not financial or legal advice, and is not affiliated with any subscription service.</p>
+</section>
+<footer>© Cancelly · Pre-release · <a href="#privacy">Privacy notice</a></footer>
+</div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var KEY='cancelly_v1',DAY=864e5;
+var CY={week:{m:0,l:'week'},month:{m:1,l:'month'},quarter:{m:3,l:'3 months'},year:{m:12,l:'year'}};
+var S={cur:'€',items:[],nid:1},editId=null;
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&Array.isArray(p.items)){S=p;S.nid=S.nid||1000}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function today(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
+function pd(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2])}
+function ds(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function nice(d){return d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}
+function addM(d,n){var r=new Date(d.getFullYear(),d.getMonth()+n,1),last=new Date(r.getFullYear(),r.getMonth()+1,0).getDate();r.setDate(Math.min(d.getDate(),last));return r}
+function nextDate(it){
+  var d=pd(it.date),t=today();if(it.type==='trial'||d>=t)return d;
+  if(it.cycle==='week'){var k=Math.ceil(Math.round((t-d)/DAY)/7);return new Date(d.getFullYear(),d.getMonth(),d.getDate()+7*k)}
+  var st=CY[it.cycle].m,n=st;while(addM(d,n)<t)n+=st;return addM(d,n);
+}
+function daysLeft(it){return Math.round((nextDate(it)-today())/DAY)}
+function money(n){return S.cur+n.toFixed(2)}
+function monthly(it){return it.cycle==='week'?it.price*52/12:it.price/CY[it.cycle].m}
+function active(){return S.items.filter(function(i){return !i.cancelled})}
+
+function render(){
+  $('cu').value=S.cur;
+  var a=active().slice().sort(function(x,y){return nextDate(x)-nextDate(y)}),paid=a.filter(function(i){return i.type==='paid'});
+  var m=paid.reduce(function(s,i){return s+monthly(i)},0);
+  $('s1').textContent=money(m);$('s2').textContent=money(m*12);
+  $('s3').textContent=a.filter(function(i){var d=daysLeft(i);return i.type==='trial'&&d>=0&&d<=7}).length;
+  $('s4').textContent=money(a.reduce(function(s,i){var d=daysLeft(i);return s+(d>=0&&d<=30?i.price:0)},0));
+  $('empty').hidden=a.length>0;
+  $('list').innerHTML=a.map(function(i){
+    var d=daysLeft(i),col=d<0?'var(--muted)':d<=3?'var(--red)':d<=7?'var(--amb)':'var(--grn)';
+    var big=d<0?'<b>Ended</b><span>check account</span>':d===0?'<b>Today</b><span>&nbsp;</span>':'<b>'+d+'</b><span>'+(d===1?'day':'days')+'</span>';
+    var what=i.type==='trial'?'Trial ends '+nice(nextDate(i))+' · then '+money(i.price)+' / '+CY[i.cycle].l:'Next charge '+nice(nextDate(i))+' · '+money(i.price)+' / '+CY[i.cycle].l;
+    var lk=i.link?'<a href="'+esc(i.link)+'" target="_blank" rel="noopener noreferrer nofollow">Open cancel page</a>':'';
+    return '<div class="card" style="--c:'+col+'"><div class="big">'+big+'</div><div><div class="nm">'+esc(i.name)+'</div><small>'+esc(what)+'</small>'+(i.note?'<small>'+esc(i.note)+'</small>':'')+(lk?'<small>'+lk+'</small>':'')+'</div><div class="acts"><button class="sm" data-ics="'+i.id+'">Calendar</button><button class="sm" data-ed="'+i.id+'">Edit</button><button class="sm" data-dn="'+i.id+'">I cancelled it</button><button class="sm dg" data-rm="'+i.id+'">Delete</button></div></div>';
+  }).join('');
+  var c=S.items.filter(function(i){return i.cancelled});
+  $('donewrap').hidden=!c.length;
+  $('saved').textContent='Roughly '+money(c.reduce(function(s,i){return s+monthly(i)*12},0))+' a year not spent on these.';
+  $('done').innerHTML=c.map(function(i){return '<div class="card" style="--c:var(--grn);grid-template-columns:1fr auto"><div><div class="nm">'+esc(i.name)+'</div></div><div class="acts"><button class="sm" data-rs="'+i.id+'">Restore</button><button class="sm dg" data-rm="'+i.id+'">Delete</button></div></div>'}).join('');
+}
+function typeUI(){var t=$('ty').value==='trial';$('dl').textContent=t?'Trial ends on':'Next charge on';$('pl').textContent=t?'Price after the trial':'Price'}
+$('ty').onchange=typeUI;
+$('cu').onchange=function(){S.cur=$('cu').value;save();render()};
+function reset(){editId=null;$('f').reset();$('cu').value=S.cur;typeUI();$('ft').textContent='Add a trial or subscription';$('sb').textContent='Add to my list';$('ce').hidden=true}
+$('ce').onclick=reset;
+$('f').onsubmit=function(e){
+  e.preventDefault();var m=$('fm');m.textContent='';
+  var nm=$('nm').value.trim(),pr=$('pr').value.trim().replace(',','.'),lk=$('lk').value.trim(),dt=$('dt').value;
+  if(!nm||!dt){m.textContent='Please fill in the name and the date.';return}
+  if(!/^\d{1,6}(\.\d{1,2})?$/.test(pr)){m.textContent='Enter a price like 12.99.';return}
+  if(lk&&!/^https:\/\/[^\s]+$/i.test(lk)){m.textContent='The link must start with https://';return}
+  var it={id:editId||S.nid++,name:nm,type:$('ty').value,date:dt,price:parseFloat(pr),cycle:$('cy').value,link:lk,note:$('no').value.trim()};
+  if(editId){var o=S.items.filter(function(x){return x.id===editId})[0];it.cancelled=o&&o.cancelled;S.items=S.items.map(function(x){return x.id===editId?it:x})}else S.items.push(it);
+  save();reset();render();
+};
+$('list').onclick=function(e){
+  var b=e.target.closest('button');if(!b)return;var D=b.dataset,id=+(D.ics||D.ed||D.dn||D.rm);
+  var it=S.items.filter(function(x){return x.id===id})[0];if(!it)return;
+  if(D.ics)offer('cancelly-'+it.name.replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.ics',ics([it]),'text/calendar');
+  if(D.ed){editId=id;$('nm').value=it.name;$('ty').value=it.type;typeUI();$('dt').value=it.date;$('pr').value=it.price;$('cy').value=it.cycle;$('lk').value=it.link||'';$('no').value=it.note||'';$('ft').textContent='Edit “'+it.name+'”';$('sb').textContent='Save changes';$('ce').hidden=false;$('f').scrollIntoView()}
+  if(D.dn){it.cancelled=true;save();render()}
+  if(D.rm){if(b.dataset.arm){S.items=S.items.filter(function(x){return x.id!==id});save();render()}else{b.dataset.arm=1;b.textContent='Sure?';setTimeout(function(){b.dataset.arm='';b.textContent='Delete'},3000)}}
+};
+$('done').onclick=function(e){var b=e.target.closest('button');if(!b)return;var D=b.dataset,id=+(D.rs||D.rm);var it=S.items.filter(function(x){return x.id===id})[0];if(!it)return;
+  if(D.rs){it.cancelled=false;save();render()}
+  if(D.rm){if(b.dataset.arm){S.items=S.items.filter(function(x){return x.id!==id});save();render()}else{b.dataset.arm=1;b.textContent='Sure?';setTimeout(function(){b.dataset.arm='';b.textContent='Delete'},3000)}}};
+
+function t2(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function fold(l){var o=[];while(l.length>72){o.push(l.slice(0,72));l=' '+l.slice(72)}o.push(l);return o.join('\r\n')}
+function ics(items){
+  var st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cancelly//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  items.forEach(function(it){
+    var nd=nextDate(it),y=ds(nd).replace(/-/g,''),nx=ds(new Date(nd.getFullYear(),nd.getMonth(),nd.getDate()+1)).replace(/-/g,'');
+    L.push('BEGIN:VEVENT','UID:cancelly-'+it.id+'@cancelly.local','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+y,'DTEND;VALUE=DATE:'+nx);
+    if(it.type==='paid'){var c=CY[it.cycle];L.push('RRULE:'+(it.cycle==='week'?'FREQ=WEEKLY':c.m===12?'FREQ=YEARLY':'FREQ=MONTHLY;INTERVAL='+c.m))}
+    L.push('SUMMARY:'+t2((it.type==='trial'?'Trial ends: ':'Renews: ')+it.name+' ('+money(it.price)+')'));
+    L.push('DESCRIPTION:'+t2('Cancel before this date if you do not want to be charged.'+(it.link?' Cancel page: '+it.link:'')+(it.note?' Note: '+it.note:'')));
+    [['P2DT15H','3 days'],['PT15H','1 day']].forEach(function(a){L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t2('Cancel '+it.name+'? '+a[1]+' to go'),'TRIGGER:-'+a[0],'END:VALARM')});
+    L.push('END:VEVENT');
+  });
+  L.push('END:VCALENDAR');return L.map(fold).join('\r\n')+'\r\n';
+}
+function offer(name,text,type){
+  try{var u=URL.createObjectURL(new Blob([text],{type:type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}catch(e){}
+  $('fbn').textContent=name;$('fbt').value=text;$('fb').hidden=false;
+}
+$('all').onclick=function(){var a=active();if(!a.length){$('tm').textContent='Add something first.';return}$('tm').textContent='';offer('cancelly-reminders.ics',ics(a),'text/calendar')};
+$('ex').onclick=function(){offer('cancelly-backup.json',JSON.stringify(S),'application/json');$('tm').textContent='Backup created. Keep the file somewhere safe.'};
+$('im').onclick=function(){$('file').click()};
+$('file').onchange=function(){
+  var f=this.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){try{
+    var p=JSON.parse(r.result);if(!p||!Array.isArray(p.items))throw 0;var n=0;
+    p.items.slice(0,500).forEach(function(x){
+      if(!x||typeof x.name!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||!CY[x.cycle]||(x.type!=='trial'&&x.type!=='paid'))return;
+      var pr=+x.price;if(!(pr>=0&&pr<1e7))return;
+      S.items.push({id:S.nid++,name:x.name.slice(0,60),type:x.type,date:x.date,price:pr,cycle:x.cycle,link:/^https:\/\/\S+$/i.test(x.link||'')?x.link.slice(0,300):'',note:String(x.note||'').slice(0,140),cancelled:!!x.cancelled});n++});
+    save();render();$('tm').textContent='Restored '+n+' items.';
+  }catch(e){$('tm').textContent='That file doesn’t look like a Cancelly backup.'}};
+  r.readAsText(f);this.value='';
+};
+$('wf').onsubmit=function(e){
+  e.preventDefault();var f=$('wf'),m=$('wm');
+  if(f.access_key.value.indexOf('YOUR_')===0){m.textContent='Signup isn’t connected yet. The site owner needs to add a form key.';return}
+  m.textContent='Sending…';
+  fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))})
+  .then(function(r){return r.json()}).then(function(d){if(d.success){m.textContent='Thanks. You’re on the list.';f.reset()}else{m.textContent='Something went wrong. Please try again.'}})
+  .catch(function(){m.textContent='Could not send. Check your connection and try again.'});
+};
+typeUI();render();
+</script>
+</body>
+</html>
